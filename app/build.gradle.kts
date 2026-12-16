@@ -11,8 +11,8 @@ android {
         applicationId = "com.novmiui.hisenseeq"
         minSdk = 28
         targetSdk = 33
-        versionCode = 7
-        versionName = "1.2.6"
+        versionCode = 8
+        versionName = "1.2.7"
     }
 
     buildTypes {
