@@ -76,7 +76,7 @@ class MainActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "HISENSE TV SOUND EQ"
+            text = "HISENSE TV SOUND EQ by novmiui"
             setTextColor(Color.parseColor("#F0F6FC"))
             textSize = 20f
             typeface = Typeface.DEFAULT_BOLD
