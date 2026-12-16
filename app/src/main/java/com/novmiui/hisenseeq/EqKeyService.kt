@@ -11,7 +11,7 @@ class EqKeyService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onKeyEvent(event: KeyEvent): Boolean {
-        if (event.scanCode == 240) {
+        if (event.scanCode == 362 || event.keyCode == KeyEvent.KEYCODE_GUIDE) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
                 AudioFxService.toggleOverlay(this)
             }
