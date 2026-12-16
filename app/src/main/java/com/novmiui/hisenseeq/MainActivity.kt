@@ -102,7 +102,11 @@ class MainActivity : Activity() {
         header.addView(powerBtn)
 
         val stBtn = makeActionButton("Buka SmartTube") {
-            val launch = packageManager.getLaunchIntentForPackage("org.smarttube.stable")
+            val pkgs = listOf("org.smarttube.stable", "org.smarttube.beta")
+            val launch = pkgs.firstNotNullOfOrNull { pkg ->
+                packageManager.getLeanbackLaunchIntentForPackage(pkg)
+                    ?: packageManager.getLaunchIntentForPackage(pkg)
+            }
             if (launch != null) {
                 startActivity(launch)
             } else {
