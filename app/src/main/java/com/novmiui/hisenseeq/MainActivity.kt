@@ -101,7 +101,7 @@ class MainActivity : Activity() {
         }
         header.addView(powerBtn)
 
-        val stBtn = makeActionButton("Buka SmartTube") {
+        val stBtn = makeActionButton("Popup di SmartTube") {
             val pkgs = listOf("org.smarttube.stable", "org.smarttube.beta")
             val launch = pkgs.firstNotNullOfOrNull { pkg ->
                 packageManager.getLeanbackLaunchIntentForPackage(pkg)
@@ -109,6 +109,7 @@ class MainActivity : Activity() {
             }
             if (launch != null) {
                 startActivity(launch)
+                AudioFxService.showOverlay(this)
             } else {
                 Toast.makeText(this, "SmartTube tidak ditemukan", Toast.LENGTH_SHORT).show()
             }
