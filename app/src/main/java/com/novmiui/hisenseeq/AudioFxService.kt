@@ -35,6 +35,7 @@ class AudioFxService : Service() {
         const val ACTION_APPLY = "com.novmiui.hisenseeq.ACTION_APPLY"
         const val ACTION_SHOW_OVERLAY = "com.novmiui.hisenseeq.ACTION_SHOW_OVERLAY"
         const val ACTION_HIDE_OVERLAY = "com.novmiui.hisenseeq.ACTION_HIDE_OVERLAY"
+        const val ACTION_TOGGLE_OVERLAY = "com.novmiui.hisenseeq.ACTION_TOGGLE_OVERLAY"
         private const val CHANNEL_ID = "tv_eq_dsp_channel"
         private const val NOTIF_ID = 101
 
@@ -47,6 +48,10 @@ class AudioFxService : Service() {
 
         fun showOverlay(ctx: Context) {
             sendAction(ctx, ACTION_SHOW_OVERLAY)
+        }
+
+        fun toggleOverlay(ctx: Context) {
+            sendAction(ctx, ACTION_TOGGLE_OVERLAY)
         }
 
         private fun sendAction(ctx: Context, action: String) {
